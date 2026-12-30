@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<!-- Google Analytics 4: 방문 통계 -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Moments Held in Lines | 제2회 청소년 어반스케치 전시회</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1c1c1e;
+      --text-color: #f1f1f1;
+      --text-muted: #a1a1a6;
+      --accent-color: #e5a93c;
+      --font-serif: 'Noto Serif KR', serif;
+      --font-sans: 'Noto Sans KR', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 모바일 네비게이션 */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(18, 18, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav .logo {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: var(--accent-color);
+      white-space: nowrap;
+    }
+
+    /* 모바일 메뉴 가로 스크롤 */
+    nav .menu-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-left: 10px;
+    }
+    nav .menu-scroll::-webkit-scrollbar { display: none; }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      transition: color 0.3s;
+    }
+    nav a:hover, nav a:active { color: var(--accent-color); }
+
+    .btn-center-site {
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color) !important;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    /* 애니메이션 공통 */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section {
+      width: 100%;
+      padding: 80px 16px 50px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-tag {
+      font-family: var(--font-serif);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    /* 1. 메인 시작 화면 (모바일 맞춤) */
+    #hero {
+      min-height: 100vh;
+      padding: 90px 16px 40px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1e1e24 0%, #0d0d0e 80%);
+      text-align: center;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(229, 169, 60, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: pulseGlow 5s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+      100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.9; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .hero-logos span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .hero-badge {
+      font-family: var(--font-serif);
+      color: var(--accent-color);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .hero-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 10vw, 3.8rem);
+      font-weight: 300;
+      letter-spacing: 1px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 30%, #e5a93c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      word-break: keep-all;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      color: #cccccc;
+      margin-bottom: 28px;
+      font-weight: 300;
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+
+    .hero-date-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(28, 28, 30, 0.85);
+      border: 1px solid var(--accent-color);
+      padding: 10px 18px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .hero-date-box .label {
+      font-size: 0.7rem;
+      color: var(--accent-color);
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .hero-date-box .date {
+      font-size: 0.85rem;
+      color: #ffffff;
+      font-weight: 400;
+    }
+
+    .scroll-indicator {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--accent-color);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+      60% { transform: translateY(-4px); }
+    }
+
+    /* 2. 전시 서문 */
+    #preface { padding-top: 60px; }
+
+    .preface-content {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 2.0;
+      color: #d1d1d1;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      background: var(--card-bg);
+      padding: 24px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* 3. 작가 소개 (모바일 2열 그리드) */
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .artist-card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .artist-thumb {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      background: #f7f4ec;
+    }
+
+    .artist-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      padding: 0;
+    }
+
+    .artist-card h4 {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .artist-card p {
+      font-size: 0.75rem;
+      color: var(--accent-color);
+    }
+
+    /* 4. 전시장 장소 둘러보기 */
+    .location-box {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .location-img {
+      width: 100%;
+      height: 200px;
+    }
+
+    .location-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .location-info {
+      padding: 20px 16px;
+    }
+
+    .location-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      color: var(--accent-color);
+    }
+
+    .info-group { margin-bottom: 14px; }
+    .info-group h4 { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 3px; }
+    .info-group p { font-size: 0.9rem; line-height: 1.5; color: #e1e1e1; word-break: keep-all; }
+
+    /* 5. 전시 작품 보기 (모바일 2열 그리드) */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .work-card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .work-img-wrapper {
+      width: 100%;
+      height: 130px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .work-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .audio-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.8);
+      color: var(--accent-color);
+      padding: 2px 6px;
+      font-size: 0.65rem;
+      border-radius: 3px;
+    }
+
+    .work-card h4 {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-card .artist-name {
+      font-size: 0.75rem;
+      color: var(--accent-color);
+    }
+
+    /* 모바일 팝업 모달 */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 16px;
+    }
+
+    .modal.active { opacity: 1; pointer-events: auto; }
+
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: 85vh;
+      background: #18181b;
+      border-radius: 8px;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .modal-media {
+      background: #000;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-media img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
+
+    .audio-guide {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .audio-guide-title {
+      font-size: 0.82rem;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .modal-media audio {
+      width: 100%;
+      height: 42px;
+      display: block;
+    }
+
+
+
+    /* 작품 상세: 모바일 친화형 작가 음성 플레이어 */
+    .voice-player {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .voice-btn {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 14px;
+      background: #73b2b3;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(77, 143, 146, .18);
+    }
+    .voice-btn:active { transform: translateY(1px); }
+    .voice-progress-wrap {
+      display: none;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: .72rem;
+      color: #6d7777;
+    }
+    .voice-progress {
+      width: 100%;
+      accent-color: #73b2b3;
+      cursor: pointer;
+    }
+    .voice-pending {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f3f0e8;
+      color: #7a8383;
+      font-size: .82rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .audio-pending {
+      font-size: 0.78rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .modal-text { padding: 20px 16px; }
+
+    .modal-text h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-text .meta {
+      font-size: 0.8rem;
+      color: var(--accent-color);
+      margin-bottom: 12px;
+    }
+
+    .modal-text p {
+      line-height: 1.7;
+      color: #b0b0b0;
+      font-size: 0.88rem;
+      word-break: keep-all;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 14px;
+      font-size: 1.6rem;
+      color: #fff;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    /* 6. 응원 메시지 (모바일 입력 최적화) */
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .guestbook-form input, .guestbook-form textarea {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .guestbook-form textarea { height: 70px; resize: none; }
+
+    .guestbook-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 18px;
+      background: var(--accent-color);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .message-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .message-item {
+      background: var(--card-bg);
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent-color);
+      word-break: keep-all;
+    }
+
+    .message-item .writer {
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-bottom: 2px;
+    }
+
+
+    .art-caption { margin-top: 4px; }
+    .art-caption .material { color: #465153; font-size: .9rem; line-height: 1.65; }
+    .art-caption .technique { color: #7a8383; font-size: .8rem; line-height: 1.65; margin-top: 3px; }
+    .guestbook-note { color: #7a8383; font-size: .78rem; line-height: 1.6; margin: -8px 0 14px; }
+    .guestbook-status { display:none; padding: 12px 14px; border-radius: 10px; font-size: .84rem; line-height:1.6; margin-top: 4px; }
+    .guestbook-status.success { display:block; background:#edf7f5; color:#3f7778; border:1px solid #cfe7e3; }
+    .guestbook-status.error { display:block; background:#fff1ef; color:#9a5148; border:1px solid #f1d2cd; }
+    .guestbook-btn[disabled] { opacity:.65; cursor:not-allowed; }
+
+    /* 푸터 */
+    footer {
+      background: #0a0a0a;
+      padding: 30px 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    footer a { color: var(--accent-color); text-decoration: none; }
+
+    /* PC 및 태블릿 모니터 대응 (화면이 넓어지면 넓게 확장) */
+    @media (min-width: 768px) {
+      section { padding: 120px 10%; }
+      .hero-main-title { font-size: 4.8rem; }
+      .hero-date-box { flex-direction: row; width: auto; max-width: none; }
+      .artist-grid { grid-template-columns: repeat(3, 1fr); gap: 25px; }
+      .artist-thumb { height: 180px; }
+      .location-box { display: grid; grid-template-columns: 1fr 1fr; }
+      .location-img { height: 100%; }
+      .works-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .modal-content { flex-direction: row; max-height: 90vh; }
+      .modal-media { flex: 1.2; }
+      .guestbook-form { flex-direction: row; }
+      .guestbook-form input { width: 180px; }
+      .guestbook-btn { width: auto; }
+    }
+
+
+    /* ===== 밝은 갤러리 테마 (수정본) ===== */
+    :root {
+      --bg-color: #fbfaf6;
+      --card-bg: #ffffff;
+      --text-color: #303638;
+      --text-muted: #727b7d;
+      --accent-color: #6caeb0;
+      --accent-soft: #e8f4f2;
+      --accent-warm: #f6cf67;
+      --line-color: #e7e2d8;
+    }
+
+    html, body { background: var(--bg-color); color: var(--text-color); }
+
+    nav {
+      background: rgba(251, 250, 246, 0.92);
+      border-bottom: 1px solid rgba(80, 95, 96, 0.10);
+      box-shadow: 0 4px 18px rgba(63, 67, 61, 0.04);
+    }
+    nav a { color: #667173; }
+    nav .logo { color: #4d8f92; }
+    .btn-center-site { border-color: #77afb0; color: #4f8f91 !important; background: rgba(255,255,255,.7); }
+
+    #hero {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(199, 229, 226, 0.70), transparent 33%),
+        radial-gradient(circle at 78% 65%, rgba(255, 229, 166, 0.55), transparent 34%),
+        linear-gradient(180deg, #fffefa 0%, #f8f6ef 100%);
+    }
+    .hero-bg-glow {
+      background: radial-gradient(circle, rgba(123, 187, 187, 0.20) 0%, rgba(255,255,255,0) 72%);
+    }
+    .hero-logos span {
+      color: #687274;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(90,115,113,0.12);
+    }
+    .hero-main-title {
+      background: linear-gradient(135deg, #2f3f42 25%, #69a8aa 78%, #d7ad43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: #667173; font-weight: 400; }
+    .hero-date-box {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(108,174,176,0.55);
+      box-shadow: 0 10px 28px rgba(71, 90, 87, 0.08);
+    }
+    .hero-date-box .date { color: #334043; }
+
+    .preface-content, .artist-card, .location-box, .work-card, .message-item {
+      border-color: var(--line-color);
+      box-shadow: 0 10px 30px rgba(71, 72, 65, 0.055);
+    }
+    .preface-content { color: #4d5658; background: rgba(255,255,255,.84); }
+    .preface-content strong { color: #355f61; font-weight: 700; }
+    .artist-card, .work-card { background: rgba(255,255,255,.92); }
+    .artist-thumb { background: #f7f4ec; }
+    .artist-card h4, .work-card h4 { color: #2f3638; }
+    .artist-card p, .work-card .artist-name, .location-info h3, .modal-text .meta, .message-item .writer { color: #4f9698; }
+
+    .location-box { background: #fff; }
+    .location-img {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    .location-img img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      object-fit: initial;
+      background: transparent;
+    }
+    .info-group p { color: #4e5759; }
+
+    /* 이미지 비율 자동 최적화: 작가 사진은 원형/정사각형에 맞게, 작품은 전체가 보이도록 */
+    .artist-thumb img { object-fit: cover; object-position: center; }
+    .work-img-wrapper { height: auto; aspect-ratio: 3 / 4; background: #f3f0e8; }
+    .work-img-wrapper img { object-fit: contain; background: #f7f5ef; }
+    .work-placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#8a908f; font-size:.82rem; background:#f3f0e8; }
+
+    .modal { background: rgba(49, 54, 54, 0.72); backdrop-filter: blur(8px); }
+    .modal-content { background: #fffdf9; border-color: #e7e2d8; }
+    .modal-media { background: #f4f1e9; }
+    .modal-text p { color: #5c6466; }
+    .close-btn { color: #374143; }
+
+    .guestbook-form input, .guestbook-form textarea {
+      background: #fff;
+      border-color: #dedbd2;
+      color: #303638;
+    }
+    .guestbook-btn { background: #78b8b8; color: #fff; }
+
+    footer {
+      background: #f2efe7;
+      border-top: 1px solid #e2ddd1;
+      color: #697274;
+    }
+    footer a { color: #4f9092; }
+    footer .visitor-count { margin-top: 10px; font-size: .78rem; color: #5f696b; }
+    footer .visitor-count strong { color: #3f8587; }
+
+    @media (min-width: 768px) {
+      .location-img { min-height: 0; }
+      .location-img img { min-height: 0; width: 100%; height: auto; }
+      .work-img-wrapper { aspect-ratio: 3 / 4; }
+    }
+
+  
+    /* 중간 점검 반영: 메인 포스터 */
+    .hero-poster {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      margin: 18px 0 42px;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    .instructor-wrap {
+      margin: 42px auto 0;
+      max-width: 360px;
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid rgba(80, 100, 98, .14);
+    }
+    .instructor-wrap h3 { font-size: .92rem; color: #6d7777; font-weight: 500; margin-bottom: 14px; }
+    .instructor-card { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+    .instructor-card img {
+      display: block;
+      width: 126px;
+      height: 126px;
+      object-fit: cover;
+      object-position: center 45%;
+      padding: 0;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(60,70,70,.12);
+    }
+    .instructor-card strong { font-size: .9rem; color: #394243; }
+    .artist-card.missing-photo .artist-thumb { background: linear-gradient(145deg,#fff9e6,#eef8f5); display:flex; align-items:center; justify-content:center; }
+    .artist-card.missing-photo .artist-thumb::after { content:'사진 준비중'; color:#7a8584; font-size:.72rem; }
+    @media (min-width: 768px) {
+      .hero-poster { width: min(100%, 520px); max-height: none; margin: 18px auto 42px; }
+      .artist-thumb { height: auto; aspect-ratio: 1 / 1; }
+      .instructor-card img { width: 148px; height: 148px; }
+      .location-img { height: 100%; }
+      .location-img img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    /* 모바일 QR 관람 최적화 */
+    @media (max-width: 767px) {
+      section { padding-left: 18px; padding-right: 18px; }
+      .section-title { line-height: 1.35; }
+      .hero-poster { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); margin-bottom: 42px; }
+      .artist-grid { gap: 10px; }
+      .artist-card { padding: 9px; }
+      .artist-thumb { height: auto; aspect-ratio: 1 / 1; background: #f7f4ec; }
+      .artist-card h4 { font-size: .92rem; }
+      .location-img { height: auto; aspect-ratio: auto; }
+      .location-img img { display: block; width: 100%; height: auto; object-fit: initial; background: transparent; }
+      button, nav a { min-height: 44px; display: inline-flex; align-items: center; }
+      .guestbook-btn {
+        width: 100%;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        font-size: 1rem;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .modal-content { width: calc(100vw - 18px); max-height: 92vh; }
+      .modal-media img { max-height: 52vh; object-fit: contain; }
+    }
+
+  
+:root{--bg-color:#fff;--card-bg:#fff;--text-color:#29252b;--text-muted:#625b61;--accent-color:#b84425;--font-serif:'Noto Sans KR',sans-serif;--accent-soft:#fff0e8;--accent-warm:#ffd529;--line-color:#eaded4}
+nav{background:#fffdf9f5;border-bottom:3px solid #fa7d4c}nav .logo{color:#b84425;font-weight:800;letter-spacing:0}nav a{color:#383038}.btn-center-site{border-color:#b84425;color:#b84425!important}
+#hero{background:#fff;overflow:hidden;isolation:isolate}#hero:before,#hero:after{content:'';position:absolute;z-index:-1;width:clamp(120px,30vw,420px);height:clamp(120px,25vw,350px);border-radius:40% 60% 65% 35% / 40% 30% 70% 60%;pointer-events:none}#hero:before{top:-70px;left:-70px;background:#fa7d4c;transform:rotate(-20deg)}#hero:after{right:-65px;bottom:-65px;background:#6197c6;transform:rotate(25deg)}.hero-bg-glow{display:none}.hero-main-title{background:none;color:#29252b;-webkit-text-fill-color:initial;font-weight:900;font-size:clamp(1.8rem,5vw,4rem);letter-spacing:-.04em}.hero-sub{color:#b84425;font-weight:800}.hero-badge,.hero-date-box .label,.hero-date-box .date{color:#b84425}.hero-date-box{background:#fff4e9;border-color:#fa7d4c}.hero-logos span{color:#39343a;background:#fff;border-color:#eaded4}.hero-poster{box-shadow:0 10px 32px #30201015}
+section{scroll-margin-top:55px}#preface{background:#fff7eb}#artist{background:#fff}#location{background:#edf5fb}#gallery{background:#fff}#guestbook{background:#fff3eb}.section-tag{color:#b84425;font-weight:800;letter-spacing:.15em}.section-title{font-weight:900;color:#29252b}.section-title:after{content:'';display:block;width:75px;height:7px;margin-top:10px;border-radius:65% 35% 50% 30%;background:linear-gradient(90deg,#fa7d4c 33%,#ffd529 33% 66%,#65ba55 66%);transform:rotate(-2deg)}.preface-content{color:#39343a}.preface-content strong{color:#a93d25}.artist-card,.work-card,.location-box{border:1px solid #e9e1db;border-radius:12px;box-shadow:0 4px 12px #392a1510}.artist-card{border-bottom:4px solid #fa7d4c}.artist-card:nth-child(4n+2){border-bottom-color:#6197c6}.artist-card:nth-child(4n+3){border-bottom-color:#65ba55}.artist-card:nth-child(4n+4){border-bottom-color:#ffd529}.artist-thumb{height:auto!important;aspect-ratio:3/4!important;border-radius:8px!important;background:#f5f3ef}.artist-thumb img{object-fit:contain!important}.artist-card h4{color:#29252b;font-weight:700}.work-placeholder{background:#f7f3ee;color:#625b61}.work-card .artist-name,.location-info h3{color:#a93d25}.guestbook-btn,.voice-btn{background:#b84425;color:#fff}.message-item{background:#fff;border-color:#fa7d4c}.message-item .writer{color:#a93d25}.message-list{max-height:none}.guestbook-note{color:#625b61}footer{background:#e9f2fa;color:#39343a;border-top:4px solid #6197c6}footer a{color:#245783}.fade-in{opacity:1;transform:none}
+
+@font-face{font-family:Surround;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');font-display:swap;font-weight:700}
+@font-face{font-family:Dongdong;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Cafe24Dongdong.woff') format('woff');font-display:swap}
+.hero-main-title{font-family:'Caveat',cursive;font-size:clamp(2.6rem,7vw,5.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.12;color:#a83e27;transform:rotate(-2deg);text-shadow:2px 3px 0 #ffe2bc;margin-bottom:12px}
+.hero-sub{font-family:Surround,'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(1.55rem,4.6vw,3.25rem);line-height:1.55;letter-spacing:-.045em;position:relative;display:block;margin:0 auto 22px;padding-bottom:12px;max-width:100%;word-break:keep-all}
+.title-word{display:inline-block;white-space:nowrap}.title-letter{display:inline-block;color:var(--ink);transform:rotate(var(--tilt));text-shadow:1px 2px 0 #fff,2px 3px 0 #f2dfcb}
+.hero-sub:after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:9px;border-top:3px solid #fa7d4c;border-bottom:2px solid #ffd529;border-radius:50%;transform:rotate(-2deg)}
+.hero-badge{font-family:Dongdong,'Noto Sans KR',sans-serif;font-size:clamp(.95rem,2.3vw,1.3rem);letter-spacing:.02em}
+.section-title{font-family:Surround,'Noto Sans KR',sans-serif;font-weight:700;letter-spacing:-.035em;word-break:keep-all}.section-tag{font-family:'Caveat',cursive;font-size:1.25rem;letter-spacing:.08em}.location-img img{object-position:center}
+@media(max-width:767px){.hero-main-title{font-size:clamp(2.25rem,9vw,3.6rem)}.hero-sub{font-size:clamp(1.45rem,5.5vw,2.4rem)}.hero-sub:after{left:12%;width:76%}}
+
+.preface-content p{margin:0 0 1.3em;line-height:1.95;word-break:keep-all;overflow-wrap:anywhere}.preface-content .preface-ending{font-family:Cafe24Ssurround,sans-serif;color:#b84425;font-size:1.2em;text-align:center;margin:2em 0 1em}.work-img-wrapper{aspect-ratio:1/1!important;height:auto!important;display:flex;align-items:center;justify-content:center}.work-img-wrapper img{width:100%;height:100%;object-fit:contain!important}.work-card{min-width:0}.work-card h4{overflow-wrap:anywhere;word-break:keep-all}.modal-media{min-width:0}.modal-media #modalImg{width:100%;height:auto;max-height:65vh;object-fit:contain!important}.modal-content{max-height:92dvh;overflow-y:auto}.works-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.works-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:600px){.works-grid,.artist-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}.work-card h4{font-size:14px}.modal-media #modalImg{max-height:52dvh}.preface-content p{word-break:normal}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;display=swap" rel="stylesheet"/></head>
+<body>
+<!-- 상단 네비게이션 -->
+<nav>
+<div class="logo">Moments Held in Lines</div>
+<div class="menu-scroll">
+<a href="#hero">HOME</a>
+<a href="#preface">서문</a>
+<a href="#artist">작가소개</a>
+<a href="#location">전시장 소개</a>
+<a href="#gallery">작품소개</a>
+<a href="#guestbook">응원</a>
+<a class="btn-center-site" href="https://happy-you.kr/" target="_blank">센터 ↗</a>
+</div>
+</nav>
+<!-- 1. 메인 시작 화면 -->
+<section id="hero">
+<div class="hero-bg-glow"></div>
+<div class="hero-content">
+<div class="hero-logos">
+<span>온동네방과후돌봄센터</span>
+<span>대전광역시교육청</span>
+<span>대전YMCA</span>
+<span>유성구청소년수련관</span>
+</div>
+<div class="hero-badge">2026년 제2회 청소년 어반스케치 전시회</div>
+<h1 class="hero-main-title">Moments Held in Lines</h1>
+<p aria-label="어반스케치, 머무는 순간" class="hero-sub"><span aria-hidden="true" class="title-word"><span class="title-letter" style="--ink:#b84425;--tilt:-4deg">어</span><span class="title-letter" style="--ink:#28754c;--tilt:2deg">반</span><span class="title-letter" style="--ink:#27649a;--tilt:-2deg">스</span><span class="title-letter" style="--ink:#a54a25;--tilt:3deg">케</span><span class="title-letter" style="--ink:#853c85;--tilt:-3deg">치</span><span class="title-letter" style="--ink:#b84425;--tilt:1deg">,</span></span> <span aria-hidden="true" class="title-word"><span class="title-letter" style="--ink:#a43e70;--tilt:-4deg">머</span><span class="title-letter" style="--ink:#247b86;--tilt:2deg">무</span><span class="title-letter" style="--ink:#b84425;--tilt:-2deg">는</span> <span class="title-letter" style="--ink:#9b650b;--tilt:-3deg">순</span><span class="title-letter" style="--ink:#b84425;--tilt:1deg">간</span></span> </p>
+<img alt="Moments Held in Lines 어반스케치, 머무는 순간 메인 전시 포스터" class="hero-poster" src="assets/embedded-00.webp"/>
+<div class="hero-date-box">
+<span class="label">EXHIBITION</span>
+<span class="date">2026. 12. 31 (목) — 2027. 01. 29 (금)</span>
+</div>
+</div>
+<div class="scroll-indicator">
+      SCROLL DOWN<br/>↓
+    </div>
+</section>
+<!-- 2. 전시 서문 섹션 -->
+<section class="fade-in" id="preface">
+<div class="section-tag">EXHIBITION PREFACE</div>
+<h2 class="section-title">전시 서문</h2>
+<div class="preface-content"><p>우리는 하루에도 수많은 풍경을 마주하지만, 그 모든 순간을 기억하며 살아가지는 않습니다. 익숙한 거리와 오래된 건물, 골목 사이로 스며드는 햇살, 무심코 지나쳤던 작은 풍경들. 어쩌면 아름다움은 특별한 곳에 있는 것이 아니라, 우리가 잠시 걸음을 멈추고 바라보는 순간에 비로소 발견되는 것인지도 모릅니다.</p><p>어반스케치는 눈앞의 풍경을 종이 위에 옮기는 것을 넘어, 세상을 조금 더 천천히 바라보고 자신만의 시선으로 기록하는 예술 활동입니다. 하나의 풍경 앞에 머무르며 형태를 살피고, 빛과 색을 발견하고, 자신이 느낀 감정을 선과 색채로 표현하는 과정에는 저마다의 생각과 이야기가 담깁니다.</p><p>온동네방과후돌봄센터의 제2회 청소년 어반스케치 전시회 「어반스케치, 머무는 순간」은 13명의 청소년 작가들이 자신만의 시선으로 발견하고 기록한 순간들을 모아 선보이는 전시입니다. 같은 세상을 살아가면서도 서로 다른 풍경에 마음을 빼앗기고, 각기 다른 색과 선으로 자신만의 이야기를 완성해 나갔습니다.</p><p>한 장의 작품이 완성되기까지는 수많은 관찰과 고민, 새로운 표현을 향한 도전의 시간이 있었습니다. 때로는 마음처럼 그려지지 않는 선 앞에서 고민하고, 익숙하지 않은 표현 기법에 도전하며, 자신만의 색을 찾아가는 과정도 있었습니다. 그렇게 쌓인 시간은 단순히 그림을 완성하는 데 그치지 않고, 세상을 바라보는 시야를 넓히고 자신을 표현하는 힘을 기르는 소중한 성장의 과정이 되었습니다.</p><p>이번 전시에서는 완성된 작품뿐만 아니라 그 안에 담긴 청소년 작가들의 생각과 이야기도 함께 만나보실 수 있습니다. 작가의 목소리로 전해지는 작품 소개를 들으며, 어떤 풍경에 마음이 머물렀는지, 무엇을 발견하고 표현하고 싶었는지 함께 느껴보시기를 바랍니다.</p><p>한 해의 끝자락에서 시작하여 새로운 한 해로 이어지는 이번 전시가 청소년 작가들에게는 자신의 성장과 가능성을 발견하는 소중한 기억으로, 관람객 여러분에게는 바쁜 일상 속에서 잠시 걸음을 멈추고 주변의 아름다움을 돌아보는 따뜻한 시간으로 남기를 바랍니다.</p><p class="preface-ending">스쳐 지나갈 수 있었던 풍경에 잠시 머무른 아이들,<br/>그들의 손끝에서 피어난 열세 가지 시선과 이야기.</p><p>이제 여러분도 그 순간에 함께 머물러 보시기를 바랍니다.</p></div>
+</section>
+<!-- 3. 청소년 작가단 소개 (13명) -->
+<section class="fade-in" id="artist">
+<div class="section-tag">YOUNG ARTISTS</div>
+<h2 class="section-title">청소년 작가단 소개 (13명)</h2>
+<div class="artist-grid"><div class="artist-card"><div class="artist-thumb"><img alt="고연우 작가" loading="lazy" src="assets/embedded-01.webp"/></div><h4>고연우 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="김수아 작가" loading="lazy" src="assets/embedded-02.webp"/></div><h4>김수아 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="김채원 작가" loading="lazy" src="assets/embedded-03.webp"/></div><h4>김채원 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="김하선 작가" loading="lazy" src="assets/embedded-04.webp"/></div><h4>김하선 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="도하윤 작가" loading="lazy" src="assets/embedded-05.webp"/></div><h4>도하윤 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="변해담 작가" loading="lazy" src="assets/embedded-06.webp"/></div><h4>변해담 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="변해인 작가" loading="lazy" src="assets/embedded-07.webp"/></div><h4>변해인 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="오승우 작가" loading="lazy" src="assets/embedded-08.webp"/></div><h4>오승우 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="유다은 작가" loading="lazy" src="assets/embedded-09.webp"/></div><h4>유다은 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="이상민 작가" loading="lazy" src="assets/embedded-10.webp"/></div><h4>이상민 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="전영환 작가" loading="lazy" src="assets/embedded-11.webp"/></div><h4>전영환 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="조서준 작가" loading="lazy" src="assets/embedded-12.webp"/></div><h4>조서준 작가</h4></div><div class="artist-card"><div class="artist-thumb"><img alt="홍서연 작가" loading="lazy" src="assets/embedded-13.webp"/></div><h4>홍서연 작가</h4></div></div>
+<div class="instructor-wrap">
+<h3>함께한 지도강사</h3>
+<div class="instructor-card">
+<img alt="지도강사 김서연" loading="lazy" src="assets/embedded-14.webp"/>
+<strong>김서연</strong>
+</div>
+</div>
+</section>
+<!-- 4. 전시장 소개 섹션 -->
+<section class="fade-in" id="location">
+<div class="section-tag">LOCATION</div>
+<h2 class="section-title">전시장 소개</h2>
+<div class="location-box">
+<div class="location-img">
+<img alt="유성구청소년수련관 전경" loading="lazy" src="assets/embedded-15.jpg"/>
+</div>
+<div class="location-info"><p class="guestbook-note">유성구청소년수련관 전경</p>
+<h3>유성구청소년수련관 1층 로비</h3>
+<div class="info-group"><h4>전시 위치</h4><p>대전광역시 유성구 북유성대로 158 (1층 로비)</p></div>
+<div class="info-group"><h4>주최 / 협력 기관</h4><p>온동네방과후돌봄센터 | 대전광역시교육청 | 대전YMCA | 유성구청소년수련관</p></div>
+<div class="info-group"><h4>관람 시간</h4><p>화 ~ 토요일 : 09:00 - 20:30<br/>일요일 : 09:00 - 17:30<br/>월요일 · 공휴일 : 휴관</p></div>
+</div>
+</div>
+</section>
+<!-- 5. 전시 작품 보기 (16개) -->
+<section class="fade-in" id="gallery">
+<div class="section-tag">ARTWORKS</div>
+<h2 class="section-title">전시 작품 보기 (13점)</h2>
+<div class="works-grid" id="worksGrid"></div>
+</section>
+<!-- 6. 청소년 작가들에게 응원의 한마디 -->
+<section class="fade-in" id="guestbook">
+<div class="section-tag">GUESTBOOK</div>
+<h2 class="section-title">청소년 작가들에게 응원의 한마디</h2>
+<p class="guestbook-note">응원 메시지는 관리자 확인 후 공개됩니다. 개인정보는 작성하지 말아 주세요.</p>
+<form class="guestbook-form" id="guestbookForm">
+<input autocomplete="nickname" id="guestName" maxlength="20" name="nickname" placeholder="닉네임" required="" type="text"/>
+<textarea id="guestMsg" maxlength="300" name="message" placeholder="13명의 청소년 작가들에게 따뜻한 응원을 남겨주세요!" required=""></textarea>
+
+<button class="guestbook-btn" id="guestbookBtn" type="submit" disabled>응원 남기기</button>
+</form>
+<div aria-live="polite" class="guestbook-status" id="guestbookStatus" role="status"></div><div class="message-list" id="publicComments">응원 메시지를 불러오는 중입니다.</div>
+</section>
+<!-- 푸터 -->
+<footer>
+<p><strong>온동네방과후돌봄센터 《Moments Held in Lines》 제2회 청소년 어반스케치 전시회</strong></p>
+<p>대전광역시교육청 · 대전YMCA · 유성구청소년수련관 협력사업</p>
+<p style="margin-top: 8px;">
+<a href="https://happy-you.kr/" target="_blank">온동네방과후돌봄센터 공식 사이트 바로가기 ↗</a>
+</p>
+<p style="margin-top: 12px; color: #777; font-size: 0.72rem;">Copyright © 온동네방과후돌봄센터 All Rights Reserved.</p>
+</footer>
+<!-- 작품 상세 모달 -->
+<div class="modal" id="modal" onclick="closeModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<span class="close-btn" onclick="closeModalDirect()">×</span>
+<div class="modal-media">
+<img alt="작품" id="modalImg" src=""/>
+<div class="audio-guide">
+<div class="audio-guide-title">🎧 작가의 목소리</div>
+<audio id="modalAudio" preload="metadata" style="display:none;">
+<source id="audioSource" src="" type="audio/mpeg"/>
+</audio>
+<div class="voice-player">
+<button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" type="button">🎧 작가의 목소리 듣기</button>
+<div class="voice-progress-wrap" id="voiceProgressWrap">
+<span id="voiceCurrent">0:00</span>
+<input aria-label="음성 재생 위치" class="voice-progress" id="voiceProgress" max="100" min="0" step="0.1" type="range" value="0"/>
+<span id="voiceDuration">0:00</span>
+</div>
+<div class="voice-pending" id="audioPending">🎧 작가의 목소리 준비중</div>
+</div>
+</div>
+</div>
+<div class="modal-text">
+<h3 id="modalTitle">작품 제목</h3>
+<div class="meta" id="modalMeta">작가 정보</div>
+<div id="modalDesc">작품 재료와 표현 기법</div>
+</div>
+</div>
+</div>
+<!-- 방문 통계는 Google Analytics 4(G-LX0JTEDE5R)로 관리자 화면에서 확인합니다. -->
+<script>
+    const artworkData = [{"id": 1, "title": "카페 코리아", "artist": "고연우 작가", "img": "assets/work-01.webp", "audio": "assets/voice-01.mp3", "desc": "2026 · 종이에 연필, 마카 및 색연필<br>21 × 29.7 cm"}, {"id": 2, "title": "우리동네", "artist": "김수아 작가", "img": "assets/work-02.webp", "audio": "assets/voice-02.mp3", "desc": "2026 · 종이에 연필, 오일 파스텔, 잉크 및 색연필<br>29.7 × 21 cm"}, {"id": 3, "title": "백룸", "artist": "김채원 작가", "img": "assets/work-03.webp", "audio": "assets/voice-03.mp3", "desc": "2026 · 종이에 연필 및 색연필<br>21 × 29.7 cm"}, {"id": 4, "title": "푸른하늘 아래 남겨진 따뜻한 마음", "artist": "김하선 작가", "img": "assets/work-04.webp", "audio": "assets/voice-04.mp3", "desc": "2026 · 종이에 연필, 잉크 및 색연필<br>21 × 29.7 cm"}, {"id": 5, "title": "오후의 정거장", "artist": "도하윤 작가", "img": "assets/work-05.webp", "audio": "assets/voice-05.mp3", "desc": "2026 · 종이에 연필 및 색연필<br>21 × 29.7 cm"}, {"id": 6, "title": "분홍빛 하늘아래, 초록전차", "artist": "변해담 작가", "img": "assets/work-06.webp", "audio": "assets/voice-06.mp3", "desc": "2026 · 종이에 연필 및 색연필<br>21 × 29.7 cm"}, {"id": 7, "title": "평범한 거리의 특별한 순간", "artist": "변해인 작가", "img": "assets/work-07.webp", "audio": "assets/voice-07.mp3", "desc": "2026 · 종이에 연필 및 색연필<br>21 × 29.7 cm"}, {"id": 8, "title": "백룸", "artist": "오승우 작가", "img": "assets/work-08.webp", "audio": "assets/voice-08.mp3", "desc": "2026 · 종이에 연필, 오일 파스텔 및 색연필<br>21 × 29.7 cm"}, {"id": 9, "title": "배", "artist": "유다은 작가", "img": "assets/work-09.webp", "audio": "assets/voice-09.mp3", "desc": "2026 · 종이에 연필, 색연필 및 잉크<br>29.7 × 21 cm"}, {"id": 10, "title": "꿈을 향해 걷는 대전의 길", "artist": "이상민 작가", "img": "assets/work-10.webp", "audio": "assets/voice-10.mp3", "desc": "2026 · 종이에 연필, 색연필, 잉크 마커 및 크레파스<br>29.7 × 21 cm"}, {"id": 11, "title": "대나무와 함께있는 한 단층 집", "artist": "전영환 작가", "img": "assets/work-11.webp", "audio": "assets/voice-11.mp3", "desc": "2026 · 종이에 연필, 아크릴 및 색연필<br>21 × 29.7 cm"}, {"id": 12, "title": "어린이 보호구역", "artist": "조서준 작가", "img": "assets/work-12.webp", "audio": "assets/voice-12.mp3", "desc": "2026 · 종이에 연필 및 색연필<br>21 × 29.7 cm"}, {"id": 13, "title": "꿈꾸는 카페", "artist": "홍서연 작가", "img": "assets/work-13.webp", "audio": "assets/voice-13.mp3", "desc": "2026 · 종이에 오일 파스텔<br>21 × 29.7 cm"}];
+
+    const worksGrid = document.getElementById('worksGrid');
+    artworkData.forEach(work => {
+      const card = document.createElement('div');
+      card.className = 'work-card';
+      card.tabIndex = 0; card.setAttribute("role","button"); card.onkeydown = e => { if(e.key === "Enter" || e.key === " "){e.preventDefault();card.click();} };
+      card.onclick = () => openModal(work.img, work.audio, work.title, work.artist, work.desc);
+      card.innerHTML = `
+        <div class="work-img-wrapper">
+          ${work.img ? `<img src="${work.img}" alt="${work.title}" loading="lazy">` : '<div class="work-placeholder">작품 사진 준비중</div>'}
+          ${work.audio ? '<span class="audio-badge">🎧 음성</span>' : ''}
+        </div>
+        <h4>${work.title}</h4>
+        <div class="artist-name">${work.artist}</div>
+      `;
+      worksGrid.appendChild(card);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('.fade-in').forEach(sec => observer.observe(sec));
+
+    const modal = document.getElementById('modal');
+    const modalAudio = document.getElementById('modalAudio');
+    const audioSource = document.getElementById('audioSource');
+    const audioPending = document.getElementById('audioPending');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const voiceProgressWrap = document.getElementById('voiceProgressWrap');
+    const voiceProgress = document.getElementById('voiceProgress');
+    const voiceCurrent = document.getElementById('voiceCurrent');
+    const voiceDuration = document.getElementById('voiceDuration');
+
+    function openModal(img, audio, title, meta, desc) {
+      document.getElementById('modalImg').src = img;
+      if (audio) {
+        audioSource.src = audio;
+        audioPending.style.display = 'none';
+        voiceBtn.style.display = 'inline-flex';
+        voiceProgressWrap.style.display = 'grid';
+        voiceProgress.value = 0;
+        voiceCurrent.textContent = '0:00';
+        voiceDuration.textContent = '0:00';
+        voiceBtn.textContent = '🎧 작가의 목소리 듣기';
+        modalAudio.load();
+      } else {
+        audioSource.src = '';
+        modalAudio.pause();
+        voiceBtn.style.display = 'none';
+        voiceProgressWrap.style.display = 'none';
+        audioPending.style.display = 'block';
+      }
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMeta').innerText = meta;
+      document.getElementById('modalDesc').innerHTML = desc;
+      
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if(audio) modalAudio.play().catch(()=>{});
+    }
+
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '0:00';
+      const min = Math.floor(seconds / 60);
+      const sec = Math.floor(seconds % 60).toString().padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function toggleVoice() {
+      if (!audioSource.src) return;
+      if (modalAudio.paused) {
+        // 페이지 내 다른 오디오가 추가되더라도 동시에 재생되지 않도록 모두 정지
+        document.querySelectorAll('audio').forEach(a => { if (a !== modalAudio) a.pause(); });
+        modalAudio.play().catch(()=>{voiceBtn.textContent="재생하려면 다시 눌러 주세요";});
+      } else {
+        modalAudio.pause();
+      }
+    }
+
+    modalAudio.addEventListener('play', () => {
+      voiceBtn.textContent = '❚❚ 작가의 목소리 일시정지';
+    });
+    modalAudio.addEventListener('pause', () => {
+      if (modalAudio.currentTime < modalAudio.duration || !Number.isFinite(modalAudio.duration)) {
+        voiceBtn.textContent = '🎧 작가의 목소리 듣기';
+      }
+    });
+    modalAudio.addEventListener('loadedmetadata', () => {
+      voiceDuration.textContent = formatTime(modalAudio.duration);
+    });
+    modalAudio.addEventListener('timeupdate', () => {
+      voiceCurrent.textContent = formatTime(modalAudio.currentTime);
+      if (Number.isFinite(modalAudio.duration) && modalAudio.duration > 0) {
+        voiceProgress.value = (modalAudio.currentTime / modalAudio.duration) * 100;
+      }
+    });
+    modalAudio.addEventListener('ended', () => {
+      voiceBtn.textContent = '↻ 작가의 목소리 다시 듣기';
+      voiceProgress.value = 0;
+      voiceCurrent.textContent = '0:00';
+    });
+    voiceProgress.addEventListener('input', () => {
+      if (Number.isFinite(modalAudio.duration) && modalAudio.duration > 0) {
+        modalAudio.currentTime = (Number(voiceProgress.value) / 100) * modalAudio.duration;
+      }
+    });
+
+    function closeModalDirect() {
+      modal.classList.remove('active');
+      modalAudio.pause();
+      modalAudio.currentTime = 0;
+      voiceProgress.value = 0;
+      voiceCurrent.textContent = '0:00';
+      voiceBtn.textContent = '🎧 작가의 목소리 듣기';
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeModal(e) {
+      if (e.target === modal) closeModalDirect();
+    }
+
+
+document.addEventListener("keydown", e=>{if(e.key==="Escape" && modal.classList.contains("active")) closeModalDirect();});</script><script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getFirestore,collection,query,where,onSnapshot,addDoc,serverTimestamp,doc,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const config={apiKey:"AIzaSyDiFDaggCG-frPGNM5Tbuugrevl0cjBG7M",authDomain:"urban-sketch-2.firebaseapp.com",projectId:"urban-sketch-2",storageBucket:"urban-sketch-2.firebasestorage.app",messagingSenderId:"912551642334",appId:"1:912551642334:web:7ccec248772acb6823ae4f",measurementId:"G-YTBRK4J6MK"};
+const app=initializeApp(config), db=getFirestore(app), comments=collection(db,'comments');
+const $=id=>document.getElementById(id);
+const form=$('guestbookForm'), btn=$('guestbookBtn'), status=$('guestbookStatus');
+function notice(msg,ok){status.className='guestbook-status '+(ok?'success':'error');status.textContent=msg;}
+let last=0; btn.disabled=false;
+form.addEventListener('submit',async e=>{e.preventDefault();const nickname=$('guestName').value.trim(),message=$('guestMsg').value.trim();if(!nickname||!message||nickname.length>20||message.length>300){notice('닉네임과 메시지를 확인해 주세요.',false);return;}if(Date.now()-last<30000){notice('잠시 후 다시 작성해 주세요.',false);return;}btn.disabled=true;try{await addDoc(comments,{nickname,message,status:'pending',createdAt:serverTimestamp()});last=Date.now();form.reset();notice('응원이 등록되었습니다. 관리자 확인 후 공개됩니다.',true);}catch(e){notice('등록하지 못했습니다. 잠시 후 다시 시도해 주세요.',false);}finally{btn.disabled=false;}});
+onSnapshot(query(comments,where('status','==','approved')),snap=>{const list=$('publicComments');list.replaceChildren();const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis()||0)-(a.createdAt?.toMillis()||0));if(!rows.length)list.textContent='아직 공개된 응원 메시지가 없습니다. 첫 응원을 남겨주세요!';for(const r of rows){const item=document.createElement('div'),name=document.createElement('div'),msg=document.createElement('div');item.className='message-item';name.className='writer';name.textContent=r.nickname;msg.textContent=r.message;msg.style.whiteSpace='pre-wrap';item.append(name,msg);list.append(item);}},()=>{$('publicComments').textContent='응원 메시지를 불러오지 못했습니다.';});
+</script></body></html>
